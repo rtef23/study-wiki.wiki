@@ -14,15 +14,21 @@ REST(REpresentational State Transfer) 정리
     멱등성과 비멱등성 정리
   - 예시)
     - 1이라는 id를 가진 게시물을 조회하는 경우, 1 이라는 id를 가진 게시물의 조회 수를 올려야 하는 경우
+      
       GET /posts/1
+      
       1번 id를 가진 게시물을 조회의 의미를 가짐.
+
       하지만 게시물의 조회 수를 올린다는 의미를 가지지 못하므로 적절하지 못한 요청이다.
       
       PUT /posts/1
+      
       1번 id를 가진 게시물의 데이터를 수정한다는 의미를 가진다.
+
       하지만 1번 게시물의 데이터를 가져온다는 의미를 가지지 못하므로 적절하지 못한 요청이다.
       
-      해결방안)
+<br>      해결방안)
+      
       1. GET /posts/1 요청을 날려서 1번 id를 가진 게시물의 데이터를 조회해온다.
       2. 1.에서 조회해온 데이터 조작하여 게시물의 데이터를 수정한다는 의미를 가지는 요청 PUT /posts/1 요청을 날린다.
       3. 2.의 요청이 실패하더라도 조회해온 데이터를 조작하여 수정의 의미를 지니는 요청을 날린다.
@@ -30,12 +36,19 @@ REST(REpresentational State Transfer) 정리
 - 특성
   - 유니폼 인터페이스(Uniform Interface)
     - REST는 HTTP 표준만 따른다면 어떠한 곳에서도 사용할 수 있는 인터페이스 스타일이다.
+      
       즉, 서버 - 클라이언트의 구조가
+      
       	서버 - 브라우저
+      
       	서버 - 모바일
+      
       	서버 - ???
+      
       	??? - 브라우저
+      
       	...
+      
       의 조합이 되더라도 HTTP 규약을 지키는 플랫폼에서 사용 가능한 느슨한 결합(Loosely Coupling)의 형태를 지니는 구조이다.
     
   - 무상태성(Stateless)
@@ -56,11 +69,15 @@ REST(REpresentational State Transfer) 정리
   - 지양해야하는 패턴
     - GET이나 POST를 이용한 터널링
       - 예시)
+        
       GET /users?method=update&id=terry
+      
       메소드의 실제 동작은 terry라는 id를 가진 리소스를 수정하는 동작이지만 HTTP PUT을 사용한 것이 아닌 GET에 파라미터로 해당 메소드의 동작을 지정하였다. REST라 부를 수도 없고, 또한 웹 캐시 인프라등도 사용할 수 없다.
       
       POST /users
+      
       [body]
+      
       {
          "getUser" : {
             "id" : "terry"
@@ -70,9 +87,13 @@ REST(REpresentational State Transfer) 정리
     
     - Self-Descriptiveness 속성을 사용하지 않음
       - 예시)
+
         [head]
+        
         POST /users
+        
         [body]
+        
         {
            "id" : "terry",
            "a" : "a1 value"
@@ -82,10 +103,13 @@ REST(REpresentational State Transfer) 정리
         
         해결방안)
         [head]
+        
         POST /users
         Content-Type : application/json;charset=utf-8
         Host : www.abc.def
+        
         [body]
+        
         {
            "$schema" : "www.abc.def",
            "data" : {
@@ -102,10 +126,14 @@ REST(REpresentational State Transfer) 정리
         단순히 해당 메시지가 Self-Descriptiveness와 같은 REST의 성격을 지닌다면 REST라고 봐도 무방할 것 같다.
         
         예시)
+
         [head]
+
         POST /users
         Content-Type : application/xml;charset=utf-8
+
         [body]
+
         <schema>www.abc.def</schema>
         <data>
         	<id>terry</id>
@@ -130,6 +158,7 @@ REST(REpresentational State Transfer) 정리
       
     - URI에 리소스 명은 동사보다는 명사를 사용한다.
       잘못된 예시)
+
       POST /createUser
       POST /create/user
       POST에 이미 '생성'의 의미가 있음에도 URI에 생성의 의미를 가지는 'create'를 사용하였다.
@@ -147,6 +176,7 @@ REST(REpresentational State Transfer) 정리
       '생성'의 의미를 가지는 POST를 가지고서 실제 동작은 'delete'로 기술하여 REST사상?에 맞지 않는 의미로 사용하였다.
       
       해결 방안)
+
       POST /users
       '생성'의 의미를 가지는 POST를 가지고서 user를 생성한다는 의미로 해석 가능하다.
       
@@ -163,25 +193,35 @@ REST(REpresentational State Transfer) 정리
       '삭제'의 의미를 가지는 DELETE를 가지고서 전체 user의 데이터를 삭제할 것인지 아니면 특정 user(terry)의 데이터를 삭제할 것인지 URI만 보고서도 판단가능하다.
       
     - 리소스간의 관계를 표현하는 방법
+
       1. 서브 리소스로 표현하는 방법
+
          예시)
+
          GET /users/terry/devices
          terry라는 user의 device 목록을 가져온다는 의미
          
       2. 서브 리소스에 관계를 명시하는 방법
+
          예시)
+
          GET /users/terry/purchase/devices
          terry라는 user가 구매한 device 목록을 가져온다는 의미
          보통, 관계가 애매하거나 구체적인 표현이 필요할 때 사용하는 방식
       
     - 에러 처리
+
       HTTP Response Code를 사용한 후, Response Body에도 error detail을 서술하는 것이 좋다.
       그리고 가급적이면 Error Stack 정보를 출력하는 것은 위험할 수 있는 일이다.(해킹의 소지를 둘 수 있기 때문에)
       
       예시)
+
       [head]
+
       401 Unauthorized
+
       [body]
+
       {
          "code" : 01
          "message" : "Authentication fail"
@@ -189,8 +229,11 @@ REST(REpresentational State Transfer) 정리
       인증에 실패했다는 의미를 가지게 된다.
       
       [head]
+
       404 Not Found
+
       [body]
+
       {
          "code" : 01,
          "message" : "url is not mappinged"
@@ -199,12 +242,16 @@ REST(REpresentational State Transfer) 정리
       (code값을 따로 준 이유로는 리소스의 의미를 넓은 의미로 사용하고 있기 때문에 어떠한 리소스가 없다는 정보에 대해서 추가 코드를 부여하여 어떠한 리소스가 없다는 것을 나타내주면 더 좋지 않을까하는 생각으로 추가해 주었다.)
       
       [head]
+
       404 Not Found
+
       [body]
+
       {
          "code" : 02,
          "message" : "resource does not exist"
       }
+
       존재하지 않는 리소스를 요청했다는 의미를 가지게 된다.
       (code값을 따로 준 이유로는 리소스의 의미를 넓은 의미로 사용하고 있기 때문에 어떠한 리소스가 없다는 정보에 대해서 추가 코드를 부여하여 어떠한 리소스가 없다는 것을 나타내주면 더 좋지 않을까하는 생각으로 추가해 주었다.)
   
