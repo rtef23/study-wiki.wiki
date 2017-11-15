@@ -11,7 +11,7 @@ REST(REpresentational State Transfer) 정리
   - DELETE : 삭제(delete)의 의미
 - 멱등성과 비멱등성
   - 참조 
-    [멱등성과 비멱등성 정리]: https://github.com/rtef23/study-wiki/wiki/RestFul-%EB%A9%B1%EB%93%B1%EA%B3%BC-%EB%B9%84%EB%A9%B1%EB%93%B1
+    멱등성과 비멱등성 정리
   - 예시)
     - 1이라는 id를 가진 게시물을 조회하는 경우, 1 이라는 id를 가진 게시물의 조회 수를 올려야 하는 경우
       GET /posts/1
@@ -95,8 +95,22 @@ REST(REpresentational State Transfer) 정리
         }
         이런 식으로 정의되어 있다면 해당 메시지의 목적지와 데이터 타입과 해당 JSON의 내부 property들의 의미가 $schema에 정의 되어 있다면 self-descriptiveness하다 볼 수 있을 듯하다. 하지만 해당 속성은 구축하기에 번거롭기 때문에 스키마를 정의하는 것 정도는 사용하지 않는 것 같다.
         - 참조
-          - http://slides.com/eungjun/rest#/35
-          - https://snowplowanalytics.com/blog/2014/05/15/introducing-self-describing-jsons/#sdjs
+          - Naver D2
+          - JSON schema
+        
+        그리고 REST의 본문 내용으로는 많이 JSON을 사용하기 때문에 본문 text의 형태를 JSON형태를 취한다고 해서 REST인것도 아니며 REST면 JSON만 써야 한다는 것도 아니다.
+        단순히 해당 메시지가 Self-Descriptiveness와 같은 REST의 성격을 지닌다면 REST라고 봐도 무방할 것 같다.
+        
+        예시)
+        [head]
+        POST /users
+        Content-Type : application/xml;charset=utf-8
+        [body]
+        <schema>www.abc.def</schema>
+        <data>
+        	<id>terry</id>
+        	<a>a1 value</a>
+        </data>
     
     - HTTP Response Code를 사용하지 않음
       - HTTP Response Code를 충실하게 따르지 않고 성공은 200, 실패는 500의 1~2개의 HTTP Response Code만을 사용하는 경우이다. 이는 REST 디자인 사상에도 어긋남은 물론이고 자기 서술성에도 어긋난다.
@@ -149,10 +163,56 @@ REST(REpresentational State Transfer) 정리
       '삭제'의 의미를 가지는 DELETE를 가지고서 전체 user의 데이터를 삭제할 것인지 아니면 특정 user(terry)의 데이터를 삭제할 것인지 URI만 보고서도 판단가능하다.
       
     - 리소스간의 관계를 표현하는 방법
-  - 참조
-    - http://bcho.tistory.com/953
-    - http://bcho.tistory.com/954?category=252770
-    - 
+      1. 서브 리소스로 표현하는 방법
+         예시)
+         GET /users/terry/devices
+         terry라는 user의 device 목록을 가져온다는 의미
+         
+      2. 서브 리소스에 관계를 명시하는 방법
+         예시)
+         GET /users/terry/purchase/devices
+         terry라는 user가 구매한 device 목록을 가져온다는 의미
+         보통, 관계가 애매하거나 구체적인 표현이 필요할 때 사용하는 방식
+      
+    - 에러 처리
+      HTTP Response Code를 사용한 후, Response Body에도 error detail을 서술하는 것이 좋다.
+      그리고 가급적이면 Error Stack 정보를 출력하는 것은 위험할 수 있는 일이다.(해킹의 소지를 둘 수 있기 때문에)
+      
+      예시)
+      [head]
+      401 Unauthorized
+      [body]
+      {
+         "code" : 01
+         "message" : "Authentication fail"
+      }
+      인증에 실패했다는 의미를 가지게 된다.
+      
+      [head]
+      404 Not Found
+      [body]
+      {
+         "code" : 01,
+         "message" : "url is not mappinged"
+      }
+      매핑되지 않은 url로 요청을 보냈다는 의미를 가지게 된다.
+      (code값을 따로 준 이유로는 리소스의 의미를 넓은 의미로 사용하고 있기 때문에 어떠한 리소스가 없다는 정보에 대해서 추가 코드를 부여하여 어떠한 리소스가 없다는 것을 나타내주면 더 좋지 않을까하는 생각으로 추가해 주었다.)
+      
+      [head]
+      404 Not Found
+      [body]
+      {
+         "code" : 02,
+         "message" : "resource does not exist"
+      }
+      존재하지 않는 리소스를 요청했다는 의미를 가지게 된다.
+      (code값을 따로 준 이유로는 리소스의 의미를 넓은 의미로 사용하고 있기 때문에 어떠한 리소스가 없다는 정보에 대해서 추가 코드를 부여하여 어떠한 리소스가 없다는 것을 나타내주면 더 좋지 않을까하는 생각으로 추가해 주었다.)
   
+  - 결론
+     REST에 대해 표준이 없기 때문에 무엇이 REST고 아니다에 대해서 꼬집어 말할 수 없기 때문에 현재 REST사상을 반영한 서비스에서 REST에 대해서 RESTful이라는 용어를 사용한다. 그러므로 반드시 위와 같이 구현을 해야만 하는 것이 아니라 자신의 서비스에 적합하게 변형하여 사용하는 방식으로 쓰는 것이 가장 올바른 방법이라고 생각한다.
+  
+  - 참조
+    - REST 개념
+      (해당 참조에는 본 문서에서 미처 정리하지 못한 API 버전 관리, 페이징, 문제점과 같은 많은 내용을 다루고 있어서 시간이 남는다면 직접 읽어보는 것을 추천한다.)
 
 
