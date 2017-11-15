@@ -106,13 +106,52 @@ REST(REpresentational State Transfer) 정리
     - REST URI는 심플하고 직관적이게 만들 것
       REST API는 URI만 보고서도 직관적으로 이해할 수 있어야 한다. URL을 길게 하는 것보다, 최대 2 depth로 만드는 것이 좋다고 한다. 
       하지만, 
-       요청자에 따라서 보여줄 데이터의 형태가 바뀌는 경우,
+      요청자에 따라서 보여줄 데이터의 형태가 바뀌는 경우,
       
       이를 Request의 헤더에 요청자의 정보를 기술하여 서버에서는 헤더 값을 보고서 보여줄 데이터를 결정하게 하는 것이 REST의 사상에 맞는 것인지는 확신할 수 없다.
       여러 데이터 검색시 조건을 추가해야 하는 경우, 하위와 같이 요청하는 것이 REST의 사상에 맞는 것인지는 확신할 수 없다.
       GET /users?minAge=25&maxAge=30
       GET /users?age=odd
       GET /users/terry/dogs/red
+      
+    - URI에 리소스 명은 동사보다는 명사를 사용한다.
+      잘못된 예시)
+      POST /createUser
+      POST /create/user
+      POST에 이미 '생성'의 의미가 있음에도 URI에 생성의 의미를 가지는 'create'를 사용하였다.
+      
+      GET /readUser
+      GET /read/user
+      GET에 이미 '조회'의 의미가 있음에도 URI에 조회의 의미를 가지는 'read'를 사용하였다.
+      
+      POST /updateUser
+      POST /update/user
+      '생성'의 의미를 가지는 POST를 가지고서 실제 동작은 'update'로 기술하여 REST사상?에 맞지 않는 의미로 사용하였다.
+      
+      POST /deleteUser
+      POST /delete/user
+      '생성'의 의미를 가지는 POST를 가지고서 실제 동작은 'delete'로 기술하여 REST사상?에 맞지 않는 의미로 사용하였다.
+      
+      해결 방안)
+      POST /users
+      '생성'의 의미를 가지는 POST를 가지고서 user를 생성한다는 의미로 해석 가능하다.
+      
+      GET /users
+      GET /users/terry
+      '조회'의 의미를 가지는 GET을 가지고서 user 전체를 읽어올 것인지 아니면 특정 user(terry)의 데이터를 읽어올 것인지 URI만 보고서도 판단가능하다.
+      
+      PUT /users
+      PUT /users/terry
+      '수정'의 의미를 가지는 PUT을 가지고서 user 전체를 수정할 것인지 아니면 특정 user(terry)의 데이터를 수정할 것인지 URI만 보고서도 판단가능하다.
+      
+      DELETE /users
+      DELETE /users/terry
+      '삭제'의 의미를 가지는 DELETE를 가지고서 전체 user의 데이터를 삭제할 것인지 아니면 특정 user(terry)의 데이터를 삭제할 것인지 URI만 보고서도 판단가능하다.
+      
+    - 리소스간의 관계를 표현하는 방법
+  - 참조
+    - http://bcho.tistory.com/953
+    - http://bcho.tistory.com/954?category=252770
     - 
   
 
