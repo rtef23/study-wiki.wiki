@@ -291,6 +291,7 @@ REST(REpresentational State Transfer) 정리
   
   - 참조
     - [조대협 REST 개념](http://bcho.tistory.com/953)
+
       (해당 참조에는 본 문서에서 미처 정리하지 못한 API 버전 관리, 페이징, 문제점과 같은 많은 내용을 다루고 있어서 시간이 남는다면 직접 읽어보는 것을 추천한다.)
 
 
