@@ -72,7 +72,7 @@ REST(REpresentational State Transfer) 정리
   - 지양해야하는 패턴
     - GET이나 POST를 이용한 터널링
 
-          - 예시)
+      - 예시)
         
           GET /users?method=update&id=terry
       
