@@ -48,9 +48,6 @@ Spock은 Groovy 문법을 사용한 단위 테스트 프레임워크(unit test f
 > > ![](https://github.com/rtef23/study-wiki/blob/master/spock/second-test-spock.PNG)
 > >
 
-* Spock과 JUnit간 호환
-  ![](https://github.com/rtef23/study-wiki/blob/master/spock/spock-junit%20annotation.PNG)
-
 위의 사진과 같이 jUnit과 Spock간에는 문법과 같은 차이점이 존재합니다.
 그리고 예시에서 보셨듯이 jUnit보다는 Spock으로 작성한 테스트 코드가 더욱 깔끔하며 읽기도 쉬워 보입니다.
 다음으로는 Spock에 대해서 알아보도록하겠습니다.
@@ -97,6 +94,10 @@ Spock의 테스트 메소드는 feature 메소드라 하며, feature 메소드�
 #### 끝마치며
 
 개인적으로 Spock을 사용하면서 가장 마음에 들었던 점들로는 편리함이였습니다. Mock을 주입하는 방식이라던지 assert를 하는 방식이라던지 여러 방식에서 편리함을 느끼고 사용하며 다른 불편함은 느끼지 못했습니다.
+
+#### Spock - JUnit 호환
+* Spock과 JUnit간 호환
+  ![](https://github.com/rtef23/study-wiki/blob/master/spock/spock-junit%20annotation.PNG)
 
 #### 참고 url
 * [Spock-Cheetsheet](http://jakubdziworski.github.io/java/groovy/spock/2016/05/14/spock-cheatsheet.html)
