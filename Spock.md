@@ -1,17 +1,17 @@
 ### Spock
 
-##### 서론
+#### 서론
 
 프로젝트를 진행하며 테스트 프레임워크로 jUnit이 아닌 Spock을 사용해보기로 하여
 Spock에 대해 알아보기로 하였습니다.
 
-##### Spock?
+#### Spock?
 
 Spock은 Groovy 문법을 사용한 단위 테스트 프레임워크(unit test framework)입니다.
 그리고 groovy도 JVM을 기반으로 하는 언어 이기 때문에 java코드에 대한 테스트 코드도 작성할 수 있으며,
 개발자들이 BDD같은 형식으로 구성할 수 있게 함으로써, 테스트 코드를 더욱 명확하게 할 수 있습니다.(참고: [BDD 관련 문서](https://medium.com/@sryu99/%EB%8B%A8%EC%9C%84-%ED%85%8C%EC%8A%A4%ED%8A%B8-tdd-bdd%EC%9D%98-%EC%B0%A8%EC%9D%B4%EC%A0%90-3d25fab5ccb2))
 
-##### jUnit VS Spock
+#### jUnit VS Spock
 
 기존 Java에는 jUnit이라는 테스트 프레임워크가 존재하고 있습니다. 기존 jUnit과 Spock을 비교하며 Spock을 사용하는 것이 더 좋은지 설명하도록 하겠습니다.
 
@@ -55,7 +55,7 @@ Spock은 Groovy 문법을 사용한 단위 테스트 프레임워크(unit test f
 그리고 예시에서 보셨듯이 jUnit보다는 Spock으로 작성한 테스트 코드가 더욱 깔끔하며 읽기도 쉬워 보입니다.
 다음으로는 Spock에 대해서 알아보도록하겠습니다.
 
-##### Spock 블록
+#### Spock 블록
 
 Spock의 테스트 메소드는 feature 메소드라 하며, feature 메소드에는 최소 하나의 block이 필요합니다. block은 다음 사진에서와 같이 우측의 각 block들은 좌측의 Spock의 개념적 phase에 매핑되어 있습니다.
 
@@ -71,7 +71,7 @@ Spock의 테스트 메소드는 feature 메소드라 하며, feature 메소드�
 5. cleanup: ;; cleanup block의 후행으로 where block이 올 수도 있습니다. cleanup block에서는 feature 메소드에서 사용한 자원을 해제하는 용도로 사용됩니다.
 6. where: ;; where block은 항상 feature 메소드의 마지막에 사용할 수 있습니다. 해당 block은 data-drive test를 하기 위한 용도로 사용 됩니다.(참고 : [data-driven-testing](http://spockframework.org/spock/docs/1.0/data_driven_testing.html))
 
-##### Spock - Stub, Mock, Spy
+#### Spock - Stub, Mock, Spy
 
 1. Stub
 > * 정의 : 실제 객체가 아닌 가짜 객체로 method를 하드 코딩하여 재정의하여 원래 메소드와 전혀
@@ -94,11 +94,11 @@ Spock의 테스트 메소드는 feature 메소드라 하며, feature 메소드�
 > * 사용법
 >   ![](https://github.com/rtef23/study-wiki/blob/master/spock/usage-spy.PNG)
 
-##### 끝마치며
+#### 끝마치며
 
 개인적으로 Spock을 사용하면서 가장 마음에 들었던 점들로는 편리함이였습니다. Mock을 주입하는 방식이라던지 assert를 하는 방식이라던지 여러 방식에서 편리함을 느끼고 사용하며 다른 불편함은 느끼지 못했습니다.
 
-##### 참고 url
+#### 참고 url
 * [Spock-Cheetsheet](http://jakubdziworski.github.io/java/groovy/spock/2016/05/14/spock-cheatsheet.html)
 * [Spock Primer](http://spockframework.org/spock/docs/1.0/spock_primer.html)
 * [D2  Spock으로 테스트하기](http://d2.naver.com/helloworld/568425)
